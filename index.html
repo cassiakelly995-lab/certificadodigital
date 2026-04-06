@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel — Certificado A3 | OAB Santana de Parnaíba</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C96B;
+    --gold-dim: #8B6E2A;
+    --dark: #0D0D0F;
+    --dark2: #141416;
+    --dark3: #1C1C20;
+    --dark4: #252528;
+    --border: rgba(201,168,76,0.18);
+    --text: #E8E4D8;
+    --muted: #8A8680;
+    --ok: #4CAF6E;
+    --warn: #E8A83C;
+    --danger: #E85C4A;
+    --blue: #4A8CE8;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── BACKGROUND ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 10% 0%, rgba(201,168,76,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 40% at 90% 100%, rgba(201,168,76,0.04) 0%, transparent 55%);
+    pointer-events: none;
+  }
+
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+
+  /* ── HEADER ── */
+  header {
+    border-bottom: 1px solid var(--border);
+    padding: 32px 0 28px;
+    background: linear-gradient(180deg, rgba(13,13,15,0.98) 0%, transparent 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }
+  header .container { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; justify-content: space-between; }
+
+  .logo-block { display: flex; align-items: center; gap: 14px; }
+  .logo-badge {
+    width: 48px; height: 48px;
+    border: 2px solid var(--gold);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 14px;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+    flex-shrink: 0;
+  }
+  .logo-text h1 { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 700; letter-spacing: -0.01em; }
+  .logo-text p { font-size: 11px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
+
+  .header-badge {
+    font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--gold); border: 1px solid var(--gold-dim);
+    padding: 5px 12px; border-radius: 20px;
+    background: rgba(201,168,76,0.07);
+  }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 56px 0 48px;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-label {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 20px;
+  }
+  .hero-label::before { content: ''; width: 24px; height: 1px; background: var(--gold); }
+  .hero h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(28px, 5vw, 46px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    max-width: 700px;
+    margin-bottom: 16px;
+  }
+  .hero h2 span { color: var(--gold); }
+  .hero p { color: var(--muted); max-width: 580px; font-size: 15px; line-height: 1.7; }
+
+  .hero-meta {
+    display: flex; gap: 24px; margin-top: 28px; flex-wrap: wrap;
+  }
+  .hero-stat {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 12px; color: var(--muted);
+  }
+  .hero-stat .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+
+  /* ── SECTION TITLES ── */
+  .section { padding: 52px 0 8px; }
+  .section-header { margin-bottom: 28px; }
+  .section-tag {
+    font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 8px; display: block;
+  }
+  .section-header h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px; font-weight: 700; letter-spacing: -0.01em;
+  }
+  .section-header p { color: var(--muted); font-size: 13px; margin-top: 6px; }
+
+  /* ── NOTICE BOX ── */
+  .notice {
+    background: linear-gradient(135deg, rgba(201,168,76,0.10) 0%, rgba(201,168,76,0.04) 100%);
+    border: 1px solid rgba(201,168,76,0.30);
+    border-left: 3px solid var(--gold);
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-bottom: 36px;
+    display: flex; align-items: flex-start; gap: 14px;
+  }
+  .notice-icon { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
+  .notice h4 { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; margin-bottom: 6px; color: var(--gold-light); }
+  .notice p { font-size: 13px; color: var(--text); line-height: 1.65; }
+  .notice p strong { color: var(--gold-light); }
+
+  /* ── STEPS GRID ── */
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .step-card {
+    background: var(--dark3);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .step-card:hover { border-color: rgba(201,168,76,0.4); transform: translateY(-2px); }
+  .step-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+  }
+  .step-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 42px; font-weight: 800;
+    color: rgba(201,168,76,0.12);
+    line-height: 1;
+    margin-bottom: 12px;
+    letter-spacing: -0.04em;
+  }
+  .step-card h4 { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; margin-bottom: 8px; color: var(--gold-light); }
+  .step-card p { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+  /* ── TOKEN BOX ── */
+  .token-info {
+    background: var(--dark3);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-top: 20px;
+  }
+  .token-info h4 { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; margin-bottom: 16px; }
+  .token-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .token-list li {
+    display: flex; align-items: flex-start; gap: 10px;
+    font-size: 13px; color: var(--text);
+  }
+  .token-list li::before { content: '◆'; color: var(--gold); font-size: 8px; margin-top: 5px; flex-shrink: 0; }
+
+  /* ── SOFTWARE GRID ── */
+  .software-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .sw-card {
+    background: var(--dark3);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .sw-card:hover { border-color: rgba(201,168,76,0.35); transform: translateY(-2px); }
+  .sw-header { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .sw-icon {
+    width: 40px; height: 40px;
+    background: var(--dark4);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .sw-meta h4 { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; }
+  .sw-meta .sw-tag {
+    font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 2px 7px; border-radius: 4px;
+    display: inline-block; margin-top: 3px;
+  }
+  .tag-obrigatorio { background: rgba(76,175,110,0.15); color: var(--ok); border: 1px solid rgba(76,175,110,0.25); }
+  .tag-opcional { background: rgba(74,140,232,0.12); color: var(--blue); border: 1px solid rgba(74,140,232,0.22); }
+  .tag-driver { background: rgba(232,168,60,0.12); color: var(--warn); border: 1px solid rgba(232,168,60,0.22); }
+
+  .sw-card p { font-size: 12px; color: var(--muted); line-height: 1.65; }
+  .sw-card .sw-note {
+    margin-top: 12px;
+    padding: 10px 12px;
+    background: var(--dark4);
+    border-radius: 6px;
+    font-size: 11px;
+    color: var(--gold);
+    border-left: 2px solid var(--gold-dim);
+  }
+
+  /* ── CONFIG CHECKLIST ── */
+  .config-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+  }
+  .config-section {
+    background: var(--dark3);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+  }
+  .config-section h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px; font-weight: 700;
+    margin-bottom: 16px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .config-section h4 span { font-size: 18px; }
+  .check-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .check-item {
+    display: flex; align-items: flex-start; gap: 10px;
+    font-size: 12px; color: var(--text);
+    padding: 8px 10px;
+    background: var(--dark4);
+    border-radius: 6px;
+    border: 1px solid rgba(255,255,255,0.04);
+  }
+  .check-item .ci-icon {
+    font-size: 13px; flex-shrink: 0; margin-top: 1px;
+  }
+  .check-item.ok .ci-icon::before { content: '✓'; color: var(--ok); font-weight: 700; }
+  .check-item.warn .ci-icon::before { content: '⚠'; color: var(--warn); }
+  .check-item.info .ci-icon::before { content: '→'; color: var(--gold); font-weight: 700; }
+  .check-item strong { display: block; color: var(--text); margin-bottom: 2px; }
+  .check-item small { color: var(--muted); }
+
+  /* ── INSTALL STEPS ── */
+  .install-steps { display: flex; flex-direction: column; gap: 12px; }
+  .install-step {
+    background: var(--dark3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+    display: flex; gap: 18px; align-items: flex-start;
+    transition: border-color 0.2s;
+  }
+  .install-step:hover { border-color: rgba(201,168,76,0.3); }
+  .install-step-num {
+    width: 32px; height: 32px; border-radius: 8px;
+    background: rgba(201,168,76,0.12);
+    border: 1px solid rgba(201,168,76,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-size: 14px; font-weight: 800;
+    color: var(--gold);
+    flex-shrink: 0;
+  }
+  .install-step-body h4 { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; margin-bottom: 5px; }
+  .install-step-body p { font-size: 12px; color: var(--muted); line-height: 1.65; }
+  .install-step-body .alert-box {
+    margin-top: 10px; padding: 9px 12px;
+    border-radius: 6px; font-size: 11px; line-height: 1.55;
+  }
+  .alert-danger { background: rgba(232,92,74,0.1); border: 1px solid rgba(232,92,74,0.2); color: #F08070; }
+  .alert-warn { background: rgba(232,168,60,0.1); border: 1px solid rgba(232,168,60,0.2); color: var(--warn); }
+  .alert-ok { background: rgba(76,175,110,0.1); border: 1px solid rgba(76,175,110,0.2); color: var(--ok); }
+
+  /* ── LINKS RÁPIDOS ── */
+  .links-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 12px;
+  }
+  .link-card {
+    background: var(--dark3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+    display: flex; align-items: center; gap: 14px;
+    text-decoration: none;
+    color: var(--text);
+    transition: border-color 0.2s, transform 0.2s, background 0.2s;
+  }
+  .link-card:hover {
+    border-color: rgba(201,168,76,0.5);
+    background: rgba(201,168,76,0.06);
+    transform: translateY(-2px);
+  }
+  .link-icon {
+    width: 38px; height: 38px; border-radius: 8px;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 17px; flex-shrink: 0;
+  }
+  .link-body { flex: 1; min-width: 0; }
+  .link-body strong { display: block; font-size: 13px; font-family: 'Syne', sans-serif; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .link-body small { font-size: 11px; color: var(--muted); }
+  .link-arrow { color: var(--gold-dim); font-size: 13px; flex-shrink: 0; }
+  .link-card:hover .link-arrow { color: var(--gold); }
+
+  .link-category { margin-bottom: 10px; margin-top: 20px; }
+  .link-category:first-child { margin-top: 0; }
+  .link-category-label {
+    font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 8px; display: block;
+  }
+
+  /* ── FAQ ── */
+  .faq-list { display: flex; flex-direction: column; gap: 10px; }
+  .faq-item {
+    background: var(--dark3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .faq-q {
+    padding: 16px 20px;
+    font-size: 13px; font-weight: 500;
+    cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center;
+    transition: color 0.2s;
+    user-select: none;
+  }
+  .faq-q:hover { color: var(--gold-light); }
+  .faq-q .faq-arrow { font-size: 12px; color: var(--gold); transition: transform 0.25s; }
+  .faq-item.open .faq-q .faq-arrow { transform: rotate(180deg); }
+  .faq-a {
+    padding: 0 20px;
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.35s ease, padding 0.25s;
+    font-size: 12px; color: var(--muted); line-height: 1.7;
+  }
+  .faq-item.open .faq-a { max-height: 200px; padding: 0 20px 16px; }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 32px 0;
+    margin-top: 64px;
+    text-align: center;
+  }
+  footer p { font-size: 12px; color: var(--muted); line-height: 1.7; }
+  footer strong { color: var(--gold); }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px; background: var(--border);
+    margin: 0;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .hero h2 { font-size: 26px; }
+    .steps-grid { grid-template-columns: 1fr 1fr; }
+    .software-grid, .config-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ── SCROLL FADE ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .section { animation: fadeUp 0.5s ease both; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="container">
+    <div class="logo-block">
+      <div class="logo-badge">OAB</div>
+      <div class="logo-text">
+        <h1>Certificado Digital A3</h1>
+        <p>Subseção Santana de Parnaíba · OAB São Paulo</p>
+      </div>
+    </div>
+    <span class="header-badge">Resolução nº 19/2025</span>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-label">Guia Completo</div>
+    <h2>Tudo que você precisa<br>para emitir seu <span>Certificado A3</span></h2>
+    <p>Novos procedimentos, softwares necessários, configuração do computador e passo a passo completo da instalação via Certisign no Windows.</p>
+    <div class="hero-meta">
+      <div class="hero-stat"><div class="dot"></div>Apenas Windows</div>
+      <div class="hero-stat"><div class="dot"></div>Token ou Cartão</div>
+      <div class="hero-stat"><div class="dot"></div>Videoconferência obrigatória</div>
+      <div class="hero-stat"><div class="dot"></div>Certisign</div>
+    </div>
+  </section>
+
+  <!-- NOVOS PROCEDIMENTOS -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-tag">I — OAB</span>
+      <h3>Novos Procedimentos (Res. 19/2025)</h3>
+      <p>O que mudou no atendimento das Subseções.</p>
+    </div>
+
+    <div class="notice">
+      <div class="notice-icon">⚠️</div>
+      <div>
+        <h4>Atenção: fim do atendimento presencial</h4>
+        <p>Não haverá mais atendimento presencial para validação do Certificado Digital nas Subseções. As certificações passam a ser realizadas <strong>exclusivamente por videoconferência</strong>, mediante <strong>agendamento eletrônico</strong>, conforme o Programa de Transformação Digital OABSP.</p>
+      </div>
+    </div>
+
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <h4>Acessar o site OABSP</h4>
+        <p>Acesse o portal oficial da OABSP e selecione a área de Certificação Digital.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <h4>Escolher o tipo</h4>
+        <p>No sistema, selecione o Certificado A3 em token — mídia física que armazena o certificado.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <h4>Preencher e pagar</h4>
+        <p>Informe os dados solicitados, escolha a forma de pagamento e finalize a compra.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">04</div>
+        <h4>Agendar videoconferência</h4>
+        <p>Após a confirmação da compra, o sistema disponibilizará o link para agendamento. Etapa <strong>obrigatória</strong>.</p>
+      </div>
+    </div>
+
+    <div class="token-info">
+      <h4>🔑 Retirada do Token (Certificado A3)</h4>
+      <ul class="token-list">
+        <li>A retirada do dispositivo físico ocorrerá <strong>somente após a conclusão da videoconferência</strong>.</li>
+        <li>O token poderá ser retirado nas Subseções certificadas pela OABSP.</li>
+        <li>A <strong>Subseção de Santana de Parnaíba</strong> está incluída entre as Subseções certificadas, proporcionando maior comodidade à advocacia da região.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- SOFTWARES NECESSÁRIOS -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-tag">II — Softwares</span>
+      <h3>Programas que devem estar instalados</h3>
+      <p>Instale tudo antes de iniciar o processo para evitar interrupções.</p>
+    </div>
+
+    <div class="software-grid">
+
+      <div class="sw-card">
+        <div class="sw-header">
+          <div class="sw-icon">☕</div>
+          <div class="sw-meta">
+            <h4>Java (JRE)</h4>
+            <span class="sw-tag tag-obrigatorio">Obrigatório</span>
+          </div>
+        </div>
+        <p>O Assistente de Instalação da Certisign requer o Java instalado. Verifique digitando "Java" na barra de pesquisa do Windows. Se não aparecer, baixe em <strong>oracle.com/java</strong>.</p>
+        <div class="sw-note">→ Versão: Java SE Runtime Environment (JRE) mais recente</div>
+      </div>
+
+      <div class="sw-card">
+        <div class="sw-header">
+          <div class="sw-icon">🔧</div>
+          <div class="sw-meta">
+            <h4>Assistente de Instalação Certisign</h4>
+            <span class="sw-tag tag-obrigatorio">Obrigatório</span>
+          </div>
+        </div>
+        <p>Ferramenta oficial da Certisign para instalar o certificado na mídia (token ou cartão). Baixe diretamente no site da Certisign após receber o e-mail "Aprovação de Pedido".</p>
+        <div class="sw-note">→ Execute como Administrador para evitar erros de permissão</div>
+      </div>
+
+      <div class="sw-card">
+        <div class="sw-header">
+          <div class="sw-icon">💾</div>
+          <div class="sw-meta">
+            <h4>Driver da Mídia (Token/Cartão)</h4>
+            <span class="sw-tag tag-driver">Driver</span>
+          </div>
+        </div>
+        <p>O driver correto depende do modelo do seu dispositivo. Modelos comuns: <strong>Token GD StarSign, Token Gemalto, Token 5110/5100, eToken PRO Aladdin, Certisign e-Pass2003</strong>.</p>
+        <div class="sw-note">→ Baixe em: certisign.com.br → Drivers</div>
+      </div>
+
+      <div class="sw-card">
+        <div class="sw-header">
+          <div class="sw-icon">⚖️</div>
+          <div class="sw-meta">
+            <h4>Driver Leitora OAB (se advogado)</h4>
+            <span class="sw-tag tag-driver">Driver OAB</span>
+          </div>
+        </div>
+        <p>Para advogados com cartão criptográfico OAB, é necessário instalar o driver específico: <strong>"Instalação de Driver para leitora de SmartCard ou Cartão criptográfico OAB"</strong>.</p>
+        <div class="sw-note">→ Disponível no site da OABSP na área de Certificação Digital</div>
+      </div>
+
+      <div class="sw-card">
+        <div class="sw-header">
+          <div class="sw-icon">🌐</div>
+          <div class="sw-meta">
+            <h4>Navegador Atualizado</h4>
+            <span class="sw-tag tag-obrigatorio">Obrigatório</span>
+          </div>
+        </div>
+        <p>Para testar o certificado no site da Certisign e acessar o portal OABSP. Chrome ou Edge são recomendados. Feche e reabra o navegador após instalar o certificado para reconhecimento correto.</p>
+        <div class="sw-note">→ Chrome 120+ ou Edge 120+ recomendados</div>
+      </div>
+
+      <div class="sw-card">
+        <div class="sw-header">
+          <div class="sw-icon">🎥</div>
+          <div class="sw-meta">
+            <h4>App de Videoconferência</h4>
+            <span class="sw-tag tag-obrigatorio">Obrigatório</span>
+          </div>
+        </div>
+        <p>A validação do certificado é feita por videoconferência. Verifique previamente qual plataforma será usada (Zoom, Teams, Google Meet) e a tenha instalada e testada com câmera e microfone.</p>
+        <div class="sw-note">→ Teste câmera e microfone antes do agendamento</div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- CONFIGURAÇÃO DO COMPUTADOR -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-tag">III — Configuração</span>
+      <h3>Como o computador deve estar configurado</h3>
+      <p>Verifique cada item antes de iniciar a instalação.</p>
+    </div>
+
+    <div class="config-grid">
+
+      <div class="config-section">
+        <h4><span>🖥️</span> Sistema Operacional</h4>
+        <ul class="check-list">
+          <li class="check-item ok">
+            <span class="ci-icon"></span>
+            <div><strong>Windows (obrigatório)</strong><small>A instalação do certificado A3 só pode ser feita no Windows. Após instalado, pode ser usado no macOS.</small></div>
+          </li>
+          <li class="check-item ok">
+            <span class="ci-icon"></span>
+            <div><strong>Windows 10 ou Windows 11</strong><small>Versões mais antigas podem ter incompatibilidades com os drivers.</small></div>
+          </li>
+          <li class="check-item warn">
+            <span class="ci-icon"></span>
+            <div><strong>64 bits recomendado</strong><small>Verificar em: Configurações → Sistema → Sobre → Tipo de sistema.</small></div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="config-section">
+        <h4><span>🔄</span> Atualizações do Windows</h4>
+        <ul class="check-list">
+          <li class="check-item ok">
+            <span class="ci-icon"></span>
+            <div><strong>Windows Update em dia</strong><small>Vá em: Configurações → Windows Update → Verificar atualizações.</small></div>
+          </li>
+          <li class="check-item info">
+            <span class="ci-icon"></span>
+            <div><strong>.NET Framework atualizado</strong><small>Instalado automaticamente via Windows Update. Verifique se há atualizações pendentes.</small></div>
+          </li>
+          <li class="check-item info">
+            <span class="ci-icon"></span>
+            <div><strong>Reiniciar após atualizações</strong><small>Sempre reinicie o computador após instalar atualizações antes de instalar o certificado.</small></div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="config-section">
+        <h4><span>🔌</span> Portas USB e Hardware</h4>
+        <ul class="check-list">
+          <li class="check-item ok">
+            <span class="ci-icon"></span>
+            <div><strong>Porta USB funcional</strong><small>Teste a porta com outro dispositivo antes de conectar o token.</small></div>
+          </li>
+          <li class="check-item warn">
+            <span class="ci-icon"></span>
+            <div><strong>Não usar hubs USB</strong><small>Conecte o token diretamente na porta USB do computador, não em extensores.</small></div>
+          </li>
+          <li class="check-item ok">
+            <span class="ci-icon"></span>
+            <div><strong>Leitora de cartão (se usar cartão)</strong><small>A leitora deve estar conectada e com o driver instalado antes de iniciar.</small></div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="config-section">
+        <h4><span>🛡️</span> Antivírus e Firewall</h4>
+        <ul class="check-list">
+          <li class="check-item warn">
+            <span class="ci-icon"></span>
+            <div><strong>Desativar antivírus temporariamente</strong><small>Alguns antivírus bloqueiam o assistente de instalação. Reative logo após a instalação.</small></div>
+          </li>
+          <li class="check-item warn">
+            <span class="ci-icon"></span>
+            <div><strong>Permissão de administrador</strong><small>Execute o Assistente de Instalação com "Executar como administrador" (botão direito no arquivo).</small></div>
+          </li>
+          <li class="check-item info">
+            <span class="ci-icon"></span>
+            <div><strong>Conexão estável com a internet</strong><small>Necessária para comunicação com os servidores da Certisign durante a instalação.</small></div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="config-section">
+        <h4><span>📋</span> O que deve estar atualizado</h4>
+        <ul class="check-list">
+          <li class="check-item ok">
+            <span class="ci-icon"></span>
+            <div><strong>Java — versão mais recente</strong><small>oracle.com/java → baixar JRE mais atual.</small></div>
+          </li>
+          <li class="check-item ok">
+            <span class="ci-icon"></span>
+            <div><strong>Drivers do token/cartão</strong><small>Verifique no site do fabricante se há versão mais nova disponível.</small></div>
+          </li>
+          <li class="check-item ok">
+            <span class="ci-icon"></span>
+            <div><strong>Navegador</strong><small>Atualize para a versão mais recente disponível.</small></div>
+          </li>
+          <li class="check-item ok">
+            <span class="ci-icon"></span>
+            <div><strong>Sistema Windows</strong><small>Todas as atualizações pendentes devem ser aplicadas.</small></div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="config-section">
+        <h4><span>✉️</span> E-mail — o que guardar</h4>
+        <ul class="check-list">
+          <li class="check-item info">
+            <span class="ci-icon"></span>
+            <div><strong>E-mail "Aprovação de Pedido"</strong><small>Enviado por loja@certisign.com.br. Contém o número do pedido (8 dígitos) e o código de instalação (6 números).</small></div>
+          </li>
+          <li class="check-item warn">
+            <span class="ci-icon"></span>
+            <div><strong>Verificar spam/lixo eletrônico</strong><small>O e-mail pode cair em spam. Procure por loja@certisign.com.br.</small></div>
+          </li>
+          <li class="check-item warn">
+            <span class="ci-icon"></span>
+            <div><strong>Apenas 3 tentativas!</strong><small>Na etapa de dados (CPF + código), há somente 3 tentativas antes do bloqueio do pedido.</small></div>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- PASSO A PASSO INSTALAÇÃO -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-tag">IV — Instalação</span>
+      <h3>Passo a passo completo da instalação</h3>
+      <p>Siga a sequência abaixo com o token/cartão conectado ao computador.</p>
+    </div>
+
+    <div class="install-steps">
+
+      <div class="install-step">
+        <div class="install-step-num">1</div>
+        <div class="install-step-body">
+          <h4>Baixar e executar o Assistente de Instalação</h4>
+          <p>Acesse o site da Certisign e baixe o Assistente de Instalação. Execute o arquivo como Administrador. Na tela inicial, informe o <strong>número do pedido (8 dígitos)</strong> contido no e-mail "Aprovação de Pedido".</p>
+        </div>
+      </div>
+
+      <div class="install-step">
+        <div class="install-step-num">2</div>
+        <div class="install-step-body">
+          <h4>Verificar as etapas e instalar drivers</h4>
+          <p>O assistente mostrará 2 etapas: instalar drivers da mídia e instalar o certificado na mídia. Se aparecer aviso de "nenhum driver", clique no link para baixar o driver correto para seu token ou cartão.</p>
+          <div class="alert-warn alert-box">⚠ Se clicar em "Baixar Driver", o Assistente fecha. Após instalar o driver, abra novamente o Assistente do zero.</div>
+        </div>
+      </div>
+
+      <div class="install-step">
+        <div class="install-step-num">3</div>
+        <div class="install-step-body">
+          <h4>Selecionar o tipo e modelo da mídia</h4>
+          <p>Escolha entre <strong>Token</strong> ou <strong>Cartão Inteligente</strong>. Em seguida, selecione o modelo específico do seu dispositivo na lista. Caso não apareça, clique em "Baixar Driver" e reinicie o processo.</p>
+        </div>
+      </div>
+
+      <div class="install-step">
+        <div class="install-step-num">4</div>
+        <div class="install-step-body">
+          <h4>Informar os dados de autenticação</h4>
+          <p>Preencha os <strong>6 primeiros dígitos do CPF</strong> (pessoa física) ou <strong>6 primeiros do CNPJ</strong> (pessoa jurídica), mais o <strong>Código de Instalação (6 números)</strong> do e-mail da Certisign.</p>
+          <div class="alert-danger alert-box">🚨 Atenção! Apenas 3 tentativas. Errar 3 vezes bloqueia o pedido permanentemente.</div>
+        </div>
+      </div>
+
+      <div class="install-step">
+        <div class="install-step-num">5</div>
+        <div class="install-step-body">
+          <h4>Assinar o Termo de Titularidade</h4>
+          <p>Confira seus dados na tela (nome, CPF, e-mail). Marque a caixa de concordância com o Termo de Titularidade e clique em "Avançar". Uma cópia será enviada por e-mail.</p>
+        </div>
+      </div>
+
+      <div class="install-step">
+        <div class="install-step-num">6</div>
+        <div class="install-step-body">
+          <h4>Inserir a senha PIN da mídia</h4>
+          <p>Se o token/cartão nunca foi usado, a senha padrão é <strong>1234</strong>. Se já foi inicializado na videoconferência, use o PIN cadastrado. Clique em "Iniciar instalação".</p>
+          <div class="alert-ok alert-box">✓ Não desconecte o token/cartão durante o processo. Por segurança, troque a senha padrão 1234 após a instalação.</div>
+        </div>
+      </div>
+
+      <div class="install-step">
+        <div class="install-step-num">7</div>
+        <div class="install-step-body">
+          <h4>Testar o certificado instalado</h4>
+          <p>Após "Instalação realizada com sucesso!", clique em "Testar Agora". Você será direcionado ao site da Certisign. Desconecte a mídia, aguarde 10 segundos, reconecte e clique em "Verificar Certificado Digital". Insira o PIN e confirme.</p>
+          <div class="alert-ok alert-box">✓ O resultado mostrará: nome, CPF, e-mail, data de emissão, validade e prazo de expiração.</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- LINKS RÁPIDOS -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-tag">V — Acesso Direto</span>
+      <h3>Links diretos — acesse com um clique</h3>
+      <p>Todos os portais e downloads necessários para o processo de certificação.</p>
+    </div>
+
+    <div class="link-category">
+      <span class="link-category-label">🔐 Compra e Agendamento — OABSP</span>
+      <div class="links-grid">
+        <a class="link-card" href="https://www.oabsp.org.br/servicos/ac-oab/certificado-digital-nova-proposta" target="_blank" rel="noopener">
+          <div class="link-icon">⚖️</div>
+          <div class="link-body">
+            <strong>Certisign — Comprar Certificado OAB</strong>
+            <small>oabsp.org.br · Portal oficial de compra</small>
+          </div>
+          <span class="link-arrow">↗</span>
+        </a>
+        <a class="link-card" href="https://oabsp.certdata.com.br/" target="_blank" rel="noopener">
+          <div class="link-icon">🪪</div>
+          <div class="link-body">
+            <strong>Certdata — Comprar Certificado OAB</strong>
+            <small>oabsp.certdata.com.br · Portal alternativo</small>
+          </div>
+          <span class="link-arrow">↗</span>
+        </a>
+        <a class="link-card" href="https://www.oabsp.org.br/servicos/ac-oab" target="_blank" rel="noopener">
+          <div class="link-icon">🏛️</div>
+          <div class="link-body">
+            <strong>OABSP — Central de Certificação Digital</strong>
+            <small>oabsp.org.br · Informações e serviços</small>
+          </div>
+          <span class="link-arrow">↗</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="link-category">
+      <span class="link-category-label">🔧 Instalação — Certisign</span>
+      <div class="links-grid">
+        <a class="link-card" href="https://certisign.com.br/duvidas-suporte/certificado-a3-instalacao" target="_blank" rel="noopener">
+          <div class="link-icon">📥</div>
+          <div class="link-body">
+            <strong>Assistente de Instalação A3</strong>
+            <small>certisign.com.br · Baixar e instalar</small>
+          </div>
+          <span class="link-arrow">↗</span>
+        </a>
+        <a class="link-card" href="https://certisign.com.br/duvidas-suporte/downloads" target="_blank" rel="noopener">
+          <div class="link-icon">💾</div>
+          <div class="link-body">
+            <strong>Drivers — Token e Leitora</strong>
+            <small>certisign.com.br/downloads · Todos os modelos</small>
+          </div>
+          <span class="link-arrow">↗</span>
+        </a>
+        <a class="link-card" href="https://suporte.certisign.com.br/duvidas-suporte/certificado-a3-drivers" target="_blank" rel="noopener">
+          <div class="link-icon">🖨️</div>
+          <div class="link-body">
+            <strong>Instalação de Drivers — Passo a passo</strong>
+            <small>suporte.certisign.com.br · Guia completo</small>
+          </div>
+          <span class="link-arrow">↗</span>
+        </a>
+        <a class="link-card" href="https://certisign.com.br/blog/como-instalar-o-certificado-digital-no-token-ou-cartao-drivers" target="_blank" rel="noopener">
+          <div class="link-icon">📖</div>
+          <div class="link-body">
+            <strong>Tutorial completo — Token e Cartão</strong>
+            <small>certisign.com.br/blog · Artigo detalhado</small>
+          </div>
+          <span class="link-arrow">↗</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="link-category">
+      <span class="link-category-label">☕ Pré-requisitos — Java e Suporte</span>
+      <div class="links-grid">
+        <a class="link-card" href="https://www.java.com/pt-BR/download/" target="_blank" rel="noopener">
+          <div class="link-icon">☕</div>
+          <div class="link-body">
+            <strong>Baixar Java (JRE)</strong>
+            <small>java.com · Versão mais recente</small>
+          </div>
+          <span class="link-arrow">↗</span>
+        </a>
+        <a class="link-card" href="https://www.java.com/pt-BR/download/help/exception_sitelist.html" target="_blank" rel="noopener">
+          <div class="link-icon">🔓</div>
+          <div class="link-body">
+            <strong>Java — Lista de Exceções de Segurança</strong>
+            <small>java.com · Se o assistente for bloqueado</small>
+          </div>
+          <span class="link-arrow">↗</span>
+        </a>
+        <a class="link-card" href="https://certisign.com.br/suporte/instalacao-e-emissao" target="_blank" rel="noopener">
+          <div class="link-icon">🎧</div>
+          <div class="link-body">
+            <strong>Suporte Certisign — Emissão e Instalação</strong>
+            <small>certisign.com.br · Central de suporte</small>
+          </div>
+          <span class="link-arrow">↗</span>
+        </a>
+        <a class="link-card" href="https://certisign.com.br/suporte/teste-certificado" target="_blank" rel="noopener">
+          <div class="link-icon">✅</div>
+          <div class="link-body">
+            <strong>Testar Certificado Digital</strong>
+            <small>certisign.com.br · Verificar se está ok</small>
+          </div>
+          <span class="link-arrow">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- FAQ -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-tag">VI — Dúvidas Frequentes</span>
+      <h3>Perguntas frequentes</h3>
+    </div>
+
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Posso instalar o certificado A3 no Mac?
+          <span class="faq-arrow">▼</span>
+        </div>
+        <div class="faq-a">Não diretamente. A instalação inicial deve ser feita obrigatoriamente em um computador Windows. Após instalado na mídia, o certificado poderá ser utilizado normalmente no macOS também.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Qual é a senha padrão do token quando nunca foi usado?
+          <span class="faq-arrow">▼</span>
+        </div>
+        <div class="faq-a">A senha padrão de fábrica é <strong>1234</strong>. Por segurança, é altamente recomendado trocá-la imediatamente após a primeira instalação. Se você já inicializou o token durante a videoconferência, use o PIN cadastrado naquele momento.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          O que fazer se o Assistente não reconhecer o token?
+          <span class="faq-arrow">▼</span>
+        </div>
+        <div class="faq-a">Clique em "Baixar Driver" dentro do Assistente (ou acesse certisign.com.br/drivers). Feche o Assistente, instale o driver correspondente ao seu modelo de token/cartão, reinicie o computador e abra o Assistente novamente do início.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Bloqueei o pedido errando o código 3 vezes. O que fazer?
+          <span class="faq-arrow">▼</span>
+        </div>
+        <div class="faq-a">Entre em contato com o suporte da Certisign imediatamente. Não tente mais nenhuma tentativa. O pedido bloqueado não se desbloqueia automaticamente e precisará de intervenção do suporte.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Onde encontro o número do pedido e o código de instalação?
+          <span class="faq-arrow">▼</span>
+        </div>
+        <div class="faq-a">No e-mail "Aprovação de Pedido" enviado pelo remetente loja@certisign.com.br. O número do pedido tem 8 dígitos e o código de instalação tem 6 números. Verifique também a pasta de spam/lixo eletrônico se não encontrar na caixa de entrada.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          A videoconferência é realmente obrigatória?
+          <span class="faq-arrow">▼</span>
+        </div>
+        <div class="faq-a">Sim. Pela Resolução nº 19/2025 da OABSP, a validação por videoconferência é etapa obrigatória e condição para a liberação do token. Sem ela, não é possível retirar o dispositivo nem concluir o processo de certificação digital.</div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /container -->
+
+<footer>
+  <div class="container">
+    <p><strong>OAB Subseção Santana de Parnaíba</strong> · Diretoria<br>
+    Este painel é um guia informativo baseado na Resolução nº 19/2025 – OABSP e no guia de instalação Certisign A3 Windows.<br>
+    Para esclarecimentos oficiais, contate a Subseção diretamente.</p>
+  </div>
+</footer>
+
+<script>
+  function toggleFaq(el) {
+    const item = el.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+</script>
+</body>
+</html>
